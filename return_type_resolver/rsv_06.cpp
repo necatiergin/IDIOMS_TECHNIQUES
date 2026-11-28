@@ -4,8 +4,6 @@
 
 class InputField {
     std::string raw;
-public:
-    InputField(std::string s) : raw(std::move(s)) {}
 
     template<typename T>
     T convert() const {
@@ -14,13 +12,14 @@ public:
         iss >> val;
         return val;
     }
-
+public:
+    InputField(std::string s) : raw(std::move(s)) {}
     operator int() const { return convert<int>(); }
     operator double() const { return convert<double>(); }
     operator bool() const { return raw == "true" || raw == "1"; }
 };
 
-int main() 
+int main()
 {
     InputField f1("42");
     InputField f2("3.14");
