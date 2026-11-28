@@ -2,8 +2,6 @@
 #include <sstream>
 #include <iostream>
 
-
-
 class InputField {
     std::string raw;
 public:
