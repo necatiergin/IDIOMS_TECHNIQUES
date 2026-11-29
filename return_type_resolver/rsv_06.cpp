@@ -2,32 +2,38 @@
 #include <sstream>
 #include <iostream>
 
-class InputField {
-    std::string raw;
+namespace details {
+    class InputField {
+        std::string raw;
 
-    template<typename T>
-    T convert() const {
-        std::istringstream iss(raw);
-        T val{};
-        iss >> val;
-        return val;
-    }
-public:
-    InputField(std::string s) : raw(std::move(s)) {}
-    operator int() const { return convert<int>(); }
-    operator double() const { return convert<double>(); }
-    operator bool() const { return raw == "true" || raw == "1"; }
-};
+        template<typename T>
+        T convert() const {
+            std::istringstream iss(raw);
+            T val{};
+            iss >> val;
+            return val;
+        }
+    public:
+        InputField(std::string s) : raw(std::move(s)) {}
+        operator int() const { return convert<int>(); }
+        operator double() const { return convert<double>(); }
+        operator long() const { return convert<long>(); }
+        operator bool() const { return raw == "true" || raw == "1"; }
+        //...
+    };
+}
+
+details::InputField convert(const std::string& s)
+{
+    return details::InputField{ s };
+}
 
 int main()
 {
-    InputField f1("42");
-    InputField f2("3.14");
-    InputField f3("true");
 
-    int i = f1;
-    double d = f2;
-    bool b = f3;
+    int i = convert("89345");
+    double d = convert("345.8546");
+    bool b = convert("true");
 
     std::cout << i << " " << d << " " << std::boolalpha << b << '\n';
 }
