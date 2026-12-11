@@ -1,50 +1,59 @@
-// resource classes
-class ResourceX {};
-
-class ResourceY {};
-
-struct ResourceZ {
+struct X {
     //...
-    bool is_valid{};
 };
 
-ResourceX* acquire_x();
-
-void init_y(ResourceY*);
-void free_y(ResourceY*);
-bool is_valid(ResourceY*);
-
-void init_z(ResourceZ);
-void free_z(ResourceZ);
-
-bool do_something(ResourceY*)
-{
-    ResourceX* x_ptr = acquire_x();
-    if (!x_ptr)
-        return false;
-
+struct Y {
     //...
-    ResourceY y_object;
-    init_y(&y_object);
-    if (!is_valid(&y_object)) {
-        delete x_ptr;
+};
+
+struct Z {
+    //...
+};
+
+
+X* acquire_x();
+void release_x(X*);
+
+Y* acquire_y();
+void release_y(Y*);
+
+Z* acquire_z();
+void release_z(Z*);
+
+bool do_something(X*, Y*, Z*);
+
+bool process()
+{
+    auto* x = acquire_x();
+
+    if (!x)
+        return false;
+
+    auto* y = acquire_y();
+
+    if (!y) {
+        release_x(x);
         return false;
     }
 
-    ResourceZ z_object;
-    init_z(z_object);
+    auto* z = acquire_z();
 
-    if (!z_object.is_valid) {
-        delete x_ptr;
-        free_y(&y_object);
+    if (!z) {
+        release_y(y);
+        release_x(x);
         return false;
     }
 
-    // ...
-    delete x_ptr;
-    free_y(&y_object);
-    free_z(z_object);
+    if (!do_something(x, y, z)) {
+        release_z(z);
+        release_y(y);
+        release_x(x);
+        return false;
+    }
+
+    release_z(z);
+    release_y(y);
+    release_x(x);
 
     return true;
 }
-
