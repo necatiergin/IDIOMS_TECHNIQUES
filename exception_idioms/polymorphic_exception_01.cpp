@@ -1,32 +1,32 @@
 #include <iostream>
 
-class ExBase {
-
+class Exception {
+public:
+    virtual ~Exception() = default;
 };
 
-class ExDer1 : public ExBase { };
-class ExDer2 : public ExBase { };
-//...
+class FileException : public Exception {};
+class NetworkException : public Exception {};
 
-void f(ExBase& ex)
+void send_exception(const Exception& ex)
 {
-    // other code
     throw ex;
 }
 
 int main()
 {
-    ExDer1 ed;
+    FileException ex;
+
     try {
-        f(ed);
+        send_exception(ex);
     }
-    catch (ExDer1&) {
-        std::cout << "ExDer1 exception caught\n";
+    catch (const FileException&) {
+        std::cout << "FileException caught\n";
     }
-    catch (ExDer2&) {
-        std::cout << "ExDer2 exception caught\n";
+    catch (const NetworkException&) {
+        std::cout << "NetworkException caught\n";
     }
-    catch (...) {
-        std::cout << "other exception caught\n";
+    catch (const Exception&) {
+        std::cout << "Exception caught\n";
     }
 }
