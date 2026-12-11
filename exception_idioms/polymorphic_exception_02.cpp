@@ -1,64 +1,46 @@
 #include <iostream>
+#include <exception>
 
-class ExBase {
+class Exception : public std::exception {
 public:
-    virtual ~ExBase() = default;
-    virtual void raise()
+    [[noreturn]] virtual void raise() const = 0;
+};
+
+class FileException : public Exception {
+public:
+    [[noreturn]] void raise() const override
     {
         throw *this;
     }
-
-    virtual void raise()const
-    {
-        throw* this;
-    }
 };
 
-class ExDer1 : public ExBase { 
+class NetworkException : public Exception {
 public:
-    void raise()override
+    [[noreturn]] void raise() const override
     {
         throw *this;
     }
-
-    void raise()const override
-    {
-        throw* this;
-    }
 };
 
-class ExDer2 : public ExBase {
-public:
-    void raise()override
-    {
-        throw* this;
-    }
-
-    void raise()const override
-    {
-        throw* this;
-    }
-};
-
-void f(const ExBase& ex)
+void send_exception(const Exception& ex)
 {
-    // other code
     ex.raise();
 }
 
 int main()
 {
-    ExDer1 ed;
+    FileException ex;
+
     try {
-        f(ed);
+        send_exception(ex);
     }
-    catch (ExDer1&) {
-        std::cout << "ExDer1 exception caught\n";
+    catch (const FileException&) {
+        std::cout << "FileException caught\n";
     }
-    catch (ExDer2&) {
-        std::cout << "ExDer2 exception caught\n";
+    catch (const NetworkException&) {
+        std::cout << "NetworkException caught\n";
     }
-    catch (...) {
-        std::cout << "other exception caught\n";
+    catch (const Exception&) {
+        std::cout << "Exception caught\n";
     }
 }
