@@ -25,8 +25,7 @@ public:
 
     ~ScopeSuccess() 
     {
-        if (m_active &&
-            std::uncaught_exceptions() <= m_count) {
+        if (m_active && std::uncaught_exceptions() <= m_count) {
             std::invoke(m_func);
         }
     }
