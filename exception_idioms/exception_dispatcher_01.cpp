@@ -1,14 +1,14 @@
 #include <iostream>
 
-class a_exception {
+class NetworkException {
 	//...
 };
 
-class b_exception {
+class FileException {
 	//...
 };
 
-class c_exception {
+class DatabaseException {
 	//...
 };
 
@@ -18,30 +18,30 @@ void handle_exception()
 	try {
 		throw; //rethrow statement
 	}
-	catch (const a_exception&) {
-		std::cout << "a_exception is handled\n";
+	catch (const NetworkException&) {
+		std::cout << "NetworkException is handled\n";
 	}
-	catch (const b_exception&) {
-		std::cout << "b_exception is handled\n";
+	catch (const FileException&) {
+		std::cout << "FileException is handled\n";
 	}
-	catch (const c_exception&) {
-		std::cout << "c_exception is handled\n";
+	catch (const DatabaseException&) {
+		std::cout << "DatabaseException is handled\n";
 	}
 }
 
 void f1()
 {
-	throw b_exception{};
+	throw FileException{};
 }
 
 void f2()
 {
-	throw c_exception{};
+	throw DatabaseException{};
 }
 
 void f3()
 {
-	throw a_exception{};
+	throw NetworkException{};
 }
 
 
@@ -50,14 +50,14 @@ int main()
 	try {
 		f1();
 	}
-	catch (const a_exception&) {
-		std::cout << "a_exception is handled\n";
+	catch (const NetworkException&) {
+		std::cout << "NetworkException is handled\n";
 	}
-	catch (const b_exception&) {
-		std::cout << "b_exception is handled\n";
+	catch (const FileException&) {
+		std::cout << "FileException is handled\n";
 	}
-	catch (const c_exception&) {
-		std::cout << "c_exception is handled\n";
+	catch (const DatabaseException&) {
+		std::cout << "DatabaseException is handled\n";
 	}
 
 	std::cout << "[1] main is running\n";
@@ -66,14 +66,14 @@ int main()
 	try {
 		f2();
 	}
-	catch (const a_exception&) {
-		std::cout << "a_exception is handled\n";
+	catch (const NetworkException&) {
+		std::cout << "NetworkException is handled\n";
 	}
-	catch (const b_exception&) {
-		std::cout << "b_exception is handled\n";
+	catch (const FileException&) {
+		std::cout << "FileException is handled\n";
 	}
-	catch (const c_exception&) {
-		std::cout << "c_exception is handled\n";
+	catch (const DatabaseException&) {
+		std::cout << "DatabaseException is handled\n";
 	}
 
 	std::cout << "[2] main is running\n";
@@ -82,14 +82,14 @@ int main()
 	try {
 		f3();
 	}
-	catch (const a_exception&) {
-		std::cout << "a_exception is handled\n";
+	catch (const NetworkException&) {
+		std::cout << "NetworkException is handled\n";
 	}
-	catch (const b_exception&) {
-		std::cout << "b_exception is handled\n";
+	catch (const FileException&) {
+		std::cout << "FileException is handled\n";
 	}
-	catch (const c_exception&) {
-		std::cout << "c_exception is handled\n";
+	catch (const DatabaseException&) {
+		std::cout << "DatabaseException is handled\n";
 	}
 	std::cout << "[3] main is running\n";
 }
