@@ -1,3 +1,5 @@
+// scope_fail implementation
+
 #include <exception>
 #include <utility>
 #include <type_traits>
@@ -29,7 +31,6 @@ private:
 #include <iostream>
 #include <stdexcept>
 
-// scope_fail implementation
 
 void foo(bool fail)
 {
